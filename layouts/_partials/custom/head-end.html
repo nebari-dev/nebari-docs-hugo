@@ -1,0 +1,17 @@
+{{- /*
+  Nebari design-system stylesheet injection.
+
+  Overrides Hextra's empty custom/head-end.html hook (rendered at the very end of
+  <head>, after Hextra's own CSS) so the Nebari layer always wins the cascade.
+  Concatenates: fonts (templated for baseURL-correct font URLs) -> tokens -> bridge.
+*/ -}}
+{{- $fonts := resources.Get "css/nebari/fonts.css" | resources.ExecuteAsTemplate "css/nebari/fonts.css" . -}}
+{{- $tokens := resources.Get "css/nebari/tokens.css" -}}
+{{- $bridge := resources.Get "css/nebari/bridge.css" -}}
+{{- $nebari := slice $fonts $tokens $bridge | resources.Concat "css/nebari.css" -}}
+{{- if hugo.IsProduction -}}
+  {{- $nebari = $nebari | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $nebari.RelPermalink }}" integrity="{{ $nebari.Data.Integrity }}" />
+{{- else -}}
+  <link rel="stylesheet" href="{{ $nebari.RelPermalink }}" />
+{{- end -}}

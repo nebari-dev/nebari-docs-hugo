@@ -1,0 +1,12 @@
+name = "Nebari Docs"
+license = "Apache-2.0"
+licenselink = "https://github.com/nebari-dev/nebari-docs-hugo/blob/main/LICENSE"
+description = "A professional, reusable Hugo documentation theme styled with the Nebari design system. Extends Hextra."
+homepage = "https://github.com/nebari-dev/nebari-docs-hugo"
+min_version = "0.146.0"
+
+[author]
+  name = "Nebari"
+  homepage = "https://nebari.dev"
+
+# Built on top of Hextra (https://github.com/imfing/hextra), imported as a Hugo module.

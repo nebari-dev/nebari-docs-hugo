@@ -1,0 +1,105 @@
+/* ---------------------------------------------------------------------------
+ * Hextra -> Nebari bridge.
+ *
+ * Maps Hextra's own CSS variables onto the Nebari design system so the docs UI
+ * adopts Nebari color, typography, radius and motion. Loaded LAST (after
+ * Hextra's compiled CSS) via the custom/head-end.html partial, and intentionally
+ * unlayered so it wins over Hextra's @layer/Tailwind utilities without !important.
+ *
+ * Hextra builds its entire primary color ramp (--color-primary-50..900) from
+ * three HSL knobs. We set them to the Nebari brand magenta, converted from
+ * oklch(55.06% 0.1886 311.45) -> hsl(279 49% 52%) (light) and the lighter dark
+ * variant oklch(61.98% 0.2159 311.67) -> hsl(279 71% 61%).
+ * ------------------------------------------------------------------------- */
+
+:root {
+  /* Nebari magenta drives links, active nav, focus rings, accents */
+  --primary-hue: 279deg;
+  --primary-saturation: 49%;
+  --primary-lightness: 52%;
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "Menlo", monospace;
+}
+
+.dark {
+  --primary-hue: 279deg;
+  --primary-saturation: 71%;
+  --primary-lightness: 61%;
+
+  /* Nebari dark surface (oklch 26.94% 0.0037 286 -> #262628) instead of #111 */
+  --color-dark: #262628;
+}
+
+/* Typography ------------------------------------------------------------- */
+html,
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv01", "cv03", "ss03";
+  letter-spacing: -0.011em;
+}
+
+h1, h2, h3, h4, h5, h6,
+.hextra-toc,
+.sidebar-container {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+code, pre, kbd, samp,
+.hextra-code-block {
+  font-family: var(--font-mono);
+  font-feature-settings: normal;
+}
+
+/* Comfortable reading measure for docs prose */
+:root {
+  --hextra-max-content-width: 46rem;
+}
+
+/* Surfaces & accents ----------------------------------------------------- */
+
+/* Selection in the Nebari magenta */
+::selection {
+  background-color: color-mix(in oklch, oklch(55.06% 0.1886 311.45) 24%, transparent);
+}
+.dark ::selection {
+  background-color: color-mix(in oklch, oklch(61.98% 0.2159 311.67) 30%, transparent);
+}
+
+/* Inline code: subtle Nebari magenta tint instead of plain gray */
+:not(pre) > code {
+  border-radius: 0.375rem;
+  background-color: color-mix(in oklch, oklch(55.06% 0.1886 311.45) 8%, transparent) !important;
+  color: oklch(47.01% 0.1577 311.26);
+}
+.dark :not(pre) > code {
+  background-color: color-mix(in oklch, oklch(61.98% 0.2159 311.67) 16%, transparent) !important;
+  color: oklch(80% 0.12 311.5);
+}
+
+/* Rounder code blocks / cards to match Nebari radius */
+.hextra-code-block pre,
+pre.chroma,
+.hextra-card {
+  border-radius: var(--nb-radius, 0.625rem);
+}
+
+/* Branded top accent on the navbar */
+.nav-container {
+  border-top: 2px solid oklch(55.06% 0.1886 311.45);
+}
+.dark .nav-container {
+  border-top-color: oklch(61.98% 0.2159 311.67);
+}
+
+/* Smooth, Nebari-tuned interactions */
+a,
+button,
+.hextra-card {
+  transition-duration: var(--nb-duration-base, 200ms);
+  transition-timing-function: var(--nb-ease-standard, cubic-bezier(0.4, 0, 0.2, 1));
+}

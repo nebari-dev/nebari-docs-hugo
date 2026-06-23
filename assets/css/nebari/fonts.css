@@ -1,0 +1,29 @@
+/* Self-hosted Nebari brand fonts: Geist Variable (sans) + IBM Plex Mono (mono).
+ * Files live in this theme's static/fonts/ and are downloaded from the
+ * @fontsource packages the Nebari app uses. URLs are resolved through Hugo so
+ * they stay correct under a baseURL sub-path (e.g. /tasktracker/docs/).
+ * This file is run through resources.ExecuteAsTemplate. */
+
+@font-face {
+  font-family: "Geist Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("{{ "fonts/geist-latin-wght-normal.woff2" | relURL }}") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("{{ "fonts/ibm-plex-mono-latin-400-normal.woff2" | relURL }}") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("{{ "fonts/ibm-plex-mono-latin-500-normal.woff2" | relURL }}") format("woff2");
+}

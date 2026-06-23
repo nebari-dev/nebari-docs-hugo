@@ -1,0 +1,93 @@
+/* ---------------------------------------------------------------------------
+ * Nebari design-system tokens (semantic layer).
+ *
+ * Source of truth: the Nebari shadcn registry globals.css
+ *   https://github.com/nebari-dev/nebari-design  (registry/nebari/globals.css)
+ * Mirrored here as framework-agnostic CSS custom properties so a Hugo theme can
+ * consume the exact brand colors. Regenerate with `scripts/sync-tokens.sh`.
+ *
+ * These are OKLCH values. The bridge.css file maps Hextra's own variables onto
+ * the ones below, so the docs UI inherits Nebari color, radius and motion.
+ * ------------------------------------------------------------------------- */
+
+:root {
+  --nb-background: oklch(97.91% 0 0);
+  --nb-foreground: oklch(26.94% 0.0037 286.15);
+
+  --nb-card: oklch(100% 0 0);
+  --nb-card-foreground: oklch(26.94% 0.0037 286.15);
+
+  --nb-primary: oklch(55.06% 0.1886 311.45);
+  --nb-primary-foreground: oklch(100% 0 0);
+  --nb-primary-hover: oklch(47.01% 0.1577 311.26);
+
+  --nb-secondary: oklch(95.04% 0.0042 236.50);
+  --nb-secondary-foreground: oklch(32.95% 0.0209 254.12);
+
+  --nb-muted: oklch(94.94% 0.0013 286.37);
+  --nb-muted-foreground: oklch(54.86% 0.0154 285.88);
+
+  --nb-accent: oklch(95.04% 0.0042 236.50);
+  --nb-accent-foreground: oklch(32.95% 0.0209 254.12);
+
+  --nb-border: oklch(78.06% 0.0056 286.27);
+  --nb-border-strong: oklch(61.96% 0.0134 286.00);
+  --nb-input: oklch(69.88% 0.0130 286.06);
+  --nb-ring: oklch(61.98% 0.2159 311.67);
+
+  --nb-warning: oklch(95.02% 0.0692 92.11);
+  --nb-warning-foreground: oklch(46.91% 0.0960 91.90);
+  --nb-success: oklch(94.94% 0.0433 149.41);
+  --nb-success-foreground: oklch(47.01% 0.1313 149.41);
+  --nb-info: oklch(95.08% 0.0232 264.46);
+  --nb-info-foreground: oklch(47.06% 0.2174 264.33);
+
+  /* Brand accents (for chart/highlight usage) */
+  --nb-teal: oklch(61.96% 0.0932 187.62);
+  --nb-yellow: oklch(70.05% 0.1417 86.43);
+
+  --nb-radius: 0.625rem;
+
+  /* Motion tokens (match the Nebari app) */
+  --nb-duration-fast: 100ms;
+  --nb-duration-base: 200ms;
+  --nb-duration-slow: 350ms;
+  --nb-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --nb-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dark {
+  --nb-background: oklch(26.94% 0.0037 286.15);
+  --nb-foreground: oklch(97.91% 0 0);
+
+  --nb-card: oklch(33.01% 0.0052 286.11);
+  --nb-card-foreground: oklch(97.91% 0 0);
+
+  --nb-primary: oklch(61.98% 0.2159 311.67);
+  --nb-primary-foreground: oklch(0% 0 0);
+  --nb-primary-hover: oklch(69.98% 0.1926 311.48);
+
+  --nb-secondary: oklch(40% 0.0269 250.57);
+  --nb-secondary-foreground: oklch(95.04% 0.0042 236.50);
+
+  --nb-muted: oklch(33.01% 0.0052 286.11);
+  --nb-muted-foreground: oklch(69.88% 0.0130 286.06);
+
+  --nb-accent: oklch(40% 0.0269 250.57);
+  --nb-accent-foreground: oklch(95.04% 0.0042 236.50);
+
+  --nb-border: oklch(47.01% 0.0112 285.96);
+  --nb-border-strong: oklch(61.96% 0.0134 286.00);
+  --nb-input: oklch(54.86% 0.0154 285.88);
+  --nb-ring: oklch(69.98% 0.1926 311.48);
+
+  --nb-warning: oklch(33.09% 0.0677 92.20);
+  --nb-warning-foreground: oklch(87.09% 0.1248 91.93);
+  --nb-success: oklch(32.88% 0.0887 149.73);
+  --nb-success-foreground: oklch(87.04% 0.0814 149.55);
+  --nb-info: oklch(33.01% 0.1387 264.40);
+  --nb-info-foreground: oklch(87.12% 0.0567 264.22);
+
+  --nb-teal: oklch(69.9% 0.0995 187.56);
+  --nb-yellow: oklch(77.95% 0.1259 85.96);
+}

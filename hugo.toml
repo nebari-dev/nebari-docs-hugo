@@ -1,0 +1,27 @@
+# Module configuration for the nebari-docs-hugo theme.
+# This file applies when the theme is developed/previewed standalone. When the
+# theme is imported by a docs site, the site's own hugo.toml governs the build;
+# only the [module] imports below are merged into the site's module graph.
+
+[module]
+  # Base docs theme. Our module is imported *after* Hextra by consuming sites,
+  # so any same-path file here overrides Hextra (Hugo union filesystem).
+  [[module.imports]]
+    path = "github.com/imfing/hextra"
+
+[markup]
+  [markup.highlight]
+    noClasses = false   # emit CSS classes so we can theme code blocks via tokens
+
+# Defaults merged into any consuming site (the site's own params win).
+# Ships Nebari branding out of the box; a site can override logo.path etc.
+[params]
+  [params.navbar]
+    displayTitle = true
+    displayLogo = true
+    [params.navbar.logo]
+      path = "images/logo.svg"
+      dark = "images/logo-dark.svg"
+      width = 52
+      height = 28
+
